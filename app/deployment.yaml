@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: diploma-app
+  labels:
+    app: diploma-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: diploma-app
+  template:
+    metadata:
+      labels:
+        app: diploma-app
+    spec:
+      containers:
+        - name: diploma-app
+          image: cr.yandex/crprddkr87q49dkd6bl2/diploma-app:v1
+          ports:
+            - containerPort: 80
